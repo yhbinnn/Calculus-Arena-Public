@@ -1,0 +1,33 @@
+{
+  "schema_version": "1.0",
+  "questions": [
+    {
+      "question_id": "EXAMPLE-U1-001",
+      "unit": 1,
+      "topic": "Limits",
+      "subtopic": "Continuity",
+      "difficulty_level": 1,
+      "question_type": "multiple_choice",
+      "representation_type": "analytical",
+      "prompt_latex": "Find $\\lim_{t\\to 4}(t^2+2t-9)$.",
+      "answer_options": {
+        "A": "$11$",
+        "B": "$13$",
+        "C": "$15$",
+        "D": "$19$"
+      },
+      "correct_answer": "C",
+      "detailed_explanation_latex": "The polynomial is continuous. Substitution gives $16+8-9=15$.",
+      "tags": [
+        "limits",
+        "synthetic"
+      ],
+      "estimated_time_seconds": 30,
+      "source_type": "original",
+      "validation_status": "unvalidated",
+      "publication_status": "draft",
+      "schema_version": "1.0",
+      "assets": []
+    }
+  ]
+}

@@ -1,0 +1,351 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Calculus Arena Question Bank 1.0",
+  "description": "Runtime additionally validates KaTeX, unique IDs/content/normalized choices, rectangular tables, assets and byte limits.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "questions"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": "1.0"
+    },
+    "questions": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 500,
+      "items": {
+        "$ref": "#/$defs/question"
+      }
+    }
+  },
+  "$defs": {
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "question_id",
+        "unit",
+        "topic",
+        "subtopic",
+        "difficulty_level",
+        "question_type",
+        "representation_type",
+        "prompt_latex",
+        "answer_options",
+        "correct_answer",
+        "detailed_explanation_latex",
+        "tags",
+        "estimated_time_seconds",
+        "source_type",
+        "validation_status",
+        "publication_status",
+        "schema_version"
+      ],
+      "properties": {
+        "question_id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80,
+          "pattern": "^[A-Z0-9][A-Z0-9-]*$"
+        },
+        "unit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 4
+        },
+        "topic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "subtopic": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 200,
+          "pattern": "\\S"
+        },
+        "difficulty_level": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 5
+        },
+        "question_type": {
+          "const": "multiple_choice"
+        },
+        "representation_type": {
+          "type": "string",
+          "enum": [
+            "analytical",
+            "verbal",
+            "graphical",
+            "tabular",
+            "mixed"
+          ]
+        },
+        "prompt_latex": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "pattern": "\\S"
+        },
+        "answer_options": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "properties": {
+            "A": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "pattern": "\\S"
+            },
+            "B": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "pattern": "\\S"
+            },
+            "C": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "pattern": "\\S"
+            },
+            "D": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 4000,
+              "pattern": "\\S"
+            }
+          }
+        },
+        "correct_answer": {
+          "type": "string",
+          "enum": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ]
+        },
+        "detailed_explanation_latex": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 12000,
+          "pattern": "\\S"
+        },
+        "tags": {
+          "type": "array",
+          "maxItems": 30,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 80,
+            "pattern": "\\S"
+          }
+        },
+        "estimated_time_seconds": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 300
+        },
+        "source_type": {
+          "type": "string",
+          "enum": [
+            "original",
+            "ai_generated",
+            "licensed",
+            "public_domain"
+          ]
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "unvalidated",
+            "validated",
+            "rejected"
+          ]
+        },
+        "publication_status": {
+          "type": "string",
+          "enum": [
+            "draft",
+            "published",
+            "archived"
+          ]
+        },
+        "schema_version": {
+          "const": "1.0"
+        },
+        "assets": {
+          "type": "array",
+          "maxItems": 5,
+          "items": {
+            "oneOf": [
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "src",
+                  "alt"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "graph"
+                  },
+                  "src": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "^/question-assets/[A-Za-z0-9/_-]+\\.(png|jpg|jpeg|webp)$"
+                  },
+                  "alt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "\\S"
+                  }
+                }
+              },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "type",
+                  "headers",
+                  "rows",
+                  "caption"
+                ],
+                "properties": {
+                  "type": {
+                    "const": "table"
+                  },
+                  "caption": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 500,
+                    "pattern": "\\S"
+                  },
+                  "headers": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 12,
+                    "items": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 1000,
+                      "pattern": "\\S"
+                    }
+                  },
+                  "rows": {
+                    "type": "array",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "array",
+                      "minItems": 1,
+                      "maxItems": 12,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 1000,
+                        "pattern": "\\S"
+                      }
+                    }
+                  }
+                }
+              }
+            ]
+          }
+        }
+      },
+      "allOf": [
+        {
+          "if": {
+            "properties": {
+              "publication_status": {
+                "const": "published"
+              }
+            }
+          },
+          "then": {
+            "properties": {
+              "validation_status": {
+                "const": "validated"
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "graphical"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "assets"
+            ],
+            "properties": {
+              "assets": {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "graph"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": {
+            "properties": {
+              "representation_type": {
+                "const": "tabular"
+              }
+            }
+          },
+          "then": {
+            "required": [
+              "assets"
+            ],
+            "properties": {
+              "assets": {
+                "contains": {
+                  "type": "object",
+                  "required": [
+                    "type"
+                  ],
+                  "properties": {
+                    "type": {
+                      "const": "table"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

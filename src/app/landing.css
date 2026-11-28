@@ -1,0 +1,298 @@
+/* Shared public entry shell; hero and guide rules remain home-specific. */
+body:has(.public-landing, .public-login) {
+  background: var(--color-background);
+  color: var(--color-foreground);
+}
+body:has(.public-landing, .public-login) > .site-header {
+  background: var(--color-background);
+  border-color: #ffffff0d;
+}
+body:has(.public-landing, .public-login) .site-header .page-width {
+  min-height: 84px;
+}
+body:has(.public-landing, .public-login) .site-header .text-electric {
+  color: var(--color-foreground);
+}
+body:has(.public-landing, .public-login)
+  .site-header
+  a[aria-label="Calculus Arena home"]
+  > span:first-child {
+  border: 0;
+  border-radius: 11px;
+  background: var(--color-foreground);
+  color: var(--color-background);
+  width: 38px;
+  height: 40px;
+}
+body:has(.public-landing, .public-login) .site-header a[href="/login"] {
+  border: 1px solid var(--color-line);
+  border-radius: 11px;
+  padding-inline: 21px;
+  font-family: var(--font-geist), sans-serif;
+  font-size: 14px;
+  font-weight: 550;
+  color: var(--color-foreground);
+  transition:
+    background 180ms,
+    border-color 180ms,
+    transform 180ms;
+}
+body:has(.public-landing, .public-login) .site-header a[href="/login"]:hover {
+  background: var(--color-surface);
+  border-color: #666;
+}
+body:has(.public-landing, .public-login) > footer {
+  border-color: #ffffff0d;
+  font-size: 12px;
+}
+body:has(.public-landing, .public-login) > footer .page-width {
+  font-size: 12px;
+  color: var(--color-muted);
+}
+.public-landing ::selection {
+  background: #ffffff24;
+  color: #fff;
+}
+.public-landing {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  place-items: center;
+  min-height: calc(100svh - 146px);
+  overflow: hidden;
+  padding: 88px 24px 100px;
+  background: radial-gradient(ellipse at 50% 35%, #ffffff09, transparent 58%);
+}
+.landing-motif {
+  position: absolute;
+  z-index: -1;
+  top: 50%;
+  left: 65%;
+  transform: translate(-50%, -50%) rotate(12deg);
+  font-family: Georgia, serif;
+  font-size: clamp(420px, 58vw, 790px);
+  font-style: italic;
+  line-height: 1;
+  color: #ffffff03;
+  pointer-events: none;
+  user-select: none;
+}
+.landing-hero {
+  width: min(100%, 960px);
+  text-align: center;
+  animation: landing-enter 650ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+.landing-eyebrow {
+  margin-bottom: 34px;
+  color: var(--color-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.13em;
+  line-height: 1.8;
+}
+.landing-title {
+  margin: 0;
+  color: var(--color-foreground);
+  font-size: clamp(50px, 10vw, 132px);
+  font-weight: 720;
+  line-height: 0.94;
+  letter-spacing: -0.065em;
+}
+.landing-title > span {
+  display: block;
+}
+.landing-title > span + span {
+  margin-top: 8px;
+  color: #cbcbcf;
+  background: linear-gradient(180deg, var(--color-foreground) 5%, #929297 140%);
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.landing-description {
+  margin-top: 30px;
+  color: var(--color-muted);
+  font-size: clamp(18px, 2vw, 21px);
+  line-height: 1.6;
+  letter-spacing: -0.015em;
+}
+.landing-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 38px;
+}
+.landing-actions :is(.landing-primary, .landing-secondary) {
+  min-width: 185px;
+  height: 56px;
+  border-radius: 13px;
+  padding: 15px 24px;
+  font-size: 16px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+  transition:
+    background 180ms,
+    box-shadow 180ms,
+    border-color 180ms,
+    transform 180ms;
+}
+.landing-actions .landing-primary {
+  min-width: 214px;
+  border: 1px solid #fff;
+  background: linear-gradient(180deg, #fff, #e2e2e5);
+  color: #080808;
+  box-shadow:
+    0 1px 0 #ffffff70 inset,
+    0 6px 24px #ffffff09;
+}
+.landing-actions .landing-primary > svg:last-child {
+  margin-left: 9px;
+  transition: transform 180ms;
+}
+.landing-actions .landing-primary:hover {
+  box-shadow:
+    0 1px 0 #fff inset,
+    0 8px 32px #ffffff19;
+  transform: translateY(-2px);
+}
+.landing-actions .landing-primary:hover > svg:last-child {
+  transform: translateX(3px);
+}
+.landing-actions .landing-secondary {
+  border: 1px solid var(--color-line);
+  background: linear-gradient(160deg, #1b1b1d, #121213);
+  color: var(--color-foreground);
+  box-shadow: 0 1px 0 #ffffff06 inset;
+}
+.landing-actions .landing-secondary:hover {
+  background: var(--color-elevated);
+  border-color: #666;
+  transform: translateY(-2px);
+}
+body:has(.public-landing, .public-login) :is(a, button):active:not(:disabled) {
+  transform: scale(0.98);
+}
+body:has(.public-landing, .public-login) :is(a, button):focus-visible {
+  outline: 2px solid var(--color-foreground);
+  outline-offset: 5px;
+}
+.landing-access {
+  margin-top: 22px;
+  color: var(--color-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+body:has(.public-landing, .public-login) .landing-guide {
+  width: min(500px, calc(100% - 32px));
+  max-height: calc(100svh - 40px);
+  overflow-y: auto;
+  border: 1px solid var(--color-line);
+  border-radius: 24px;
+  padding: 32px;
+  background: linear-gradient(145deg, #1c1c1e, #111112);
+  color: var(--color-foreground);
+  box-shadow:
+    0 24px 90px #000c,
+    0 1px 0 #ffffff0a inset;
+}
+.landing-guide [data-slot="dialog-title"] {
+  padding-right: 20px;
+  font-size: 29px;
+  line-height: 1.2;
+  letter-spacing: -0.04em;
+}
+.landing-guide [data-slot="dialog-description"] {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 15px;
+  line-height: 1.6;
+}
+.landing-guide-steps {
+  counter-reset: landing-step;
+  display: grid;
+  gap: 22px;
+  margin-top: 12px;
+}
+.landing-guide-steps > li {
+  counter-increment: landing-step;
+  position: relative;
+  padding-left: 40px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+.landing-guide-steps > li::before {
+  content: counter(landing-step, decimal-leading-zero);
+  position: absolute;
+  top: 1px;
+  left: 0;
+  color: var(--color-muted);
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.landing-guide-steps strong {
+  font-weight: 600;
+}
+.landing-guide-steps p {
+  margin-top: 4px;
+  color: var(--color-muted);
+  font-size: 15px;
+}
+@keyframes landing-enter {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@media (max-width: 600px) {
+  body:has(.public-landing, .public-login) .site-header .page-width {
+    min-height: 72px;
+  }
+  .public-landing {
+    min-height: calc(100svh - 134px);
+    padding: 64px 20px 76px;
+  }
+  .landing-eyebrow {
+    font-size: 10px;
+    letter-spacing: 0.09em;
+    margin-bottom: 27px;
+  }
+  .landing-title {
+    font-size: clamp(46px, 11.7vw, 70px);
+  }
+  .landing-description {
+    margin-top: 24px;
+  }
+  .landing-actions {
+    margin-top: 30px;
+    gap: 10px;
+  }
+  .landing-actions :is(.landing-primary, .landing-secondary) {
+    min-width: 0;
+    width: min(100%, 300px);
+    height: 54px;
+  }
+  .landing-motif {
+    left: 75%;
+  }
+  body:has(.public-landing, .public-login) .landing-guide {
+    padding: 28px 24px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-hero {
+    animation: none;
+  }
+  body:has(.public-landing, .public-login) :is(a, button, svg) {
+    transition: none;
+  }
+  .landing-actions :is(.landing-primary, .landing-secondary):hover,
+  body:has(.public-landing, .public-login) :is(a, button):active:not(:disabled),
+  .landing-actions .landing-primary:hover > svg:last-child {
+    transform: none;
+  }
+}

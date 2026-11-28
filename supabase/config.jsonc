@@ -1,0 +1,35 @@
+{
+  "$schema": "https://supabase.com/schemas/config/v1.json",
+  "project_id": "calculus-arena-public",
+  "api": {
+    "enabled": true,
+    "port": 55321,
+    "schemas": ["public", "graphql_public"],
+    "extra_search_path": ["public", "extensions"]
+  },
+  "db": {
+    "port": 55322,
+    "shadow_port": 55320,
+    "major_version": 17,
+    "seed": {
+      "enabled": true,
+      "sql_paths": ["./seed.sql"]
+    }
+  },
+  "studio": { "enabled": true, "port": 55323 },
+  "local_smtp": { "enabled": true, "port": 55324 },
+  "analytics": { "enabled": false },
+  "auth": {
+    "site_url": "http://localhost:3000",
+    "additional_redirect_urls": ["http://localhost:3000/auth/callback", "http://127.0.0.1:3000/auth/callback"],
+    "enable_signup": true,
+    "enable_anonymous_sign_ins": false,
+    "email": { "enable_signup": false },
+    "hook": {
+      "before_user_created": {
+        "enabled": true,
+        "uri": "pg-functions://postgres/public/before_verified_school_google_signup"
+      }
+    }
+  }
+}

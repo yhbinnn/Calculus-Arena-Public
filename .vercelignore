@@ -1,0 +1,26 @@
+# Credentials are managed in Vercel's environment settings, never uploaded.
+.env*
+**/.env*
+
+# Local state and generated artifacts.
+.git/
+.vercel/
+supabase/.temp/
+supabase/.temp
+.next/
+node_modules/
+*.tsbuildinfo
+*.log
+.DS_Store
+
+# Review screenshots, reports and disposable tests do not belong in deployments.
+docs/
+tests/
+
+# The web runtime uses protected DB questions; raw keys/import SQL stay local.
+/data/
+/scripts/
+/supabase/
+
+# Private local release inputs and archives.
+/.release-local/

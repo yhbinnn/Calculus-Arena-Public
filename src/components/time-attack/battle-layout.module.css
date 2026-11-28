@@ -1,0 +1,380 @@
+/* Battle-only layout: fixed HUD/actions, independently scrolling content. */
+.answerFeedbackOverlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  padding: 16px;
+  pointer-events: none;
+}
+.answerFeedbackOverlay:empty { display: none; }
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response) {
+  position: relative;
+  inset: auto;
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  gap: 14px;
+  width: min(100%, 440px);
+  max-width: 100%;
+  min-width: 0;
+  min-height: 0;
+  max-height: calc(100dvh - 32px);
+  overflow: auto;
+  padding: 18px 20px 24px;
+  margin: 0;
+  transform: none;
+  animation: none;
+}
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-icon) { display: grid; width: 36px; height: 36px; }
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-icon) svg { width: 24px; height: 24px; }
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-copy) { min-width: 0; overflow-wrap: anywhere; }
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-copy) > strong { font-size: clamp(16px, 3vw, 22px); }
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-copy) > span { font-size: 12px; margin-top: 4px; }
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-countdown) {
+  font-size: clamp(28px, 6vw, 42px);
+  margin: 0;
+  line-height: 1;
+}
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-countdown) > span { font-size: 10px; margin-top: 6px; }
+.battleLayout.battleLayout .answerFeedbackOverlay :global(.answer-response-track) { bottom: 10px; left: 20px; right: 20px; height: 3px; }
+.battleLayout.battleLayout:global(.combat-scene) {
+  grid-template-rows: 44px 112px minmax(0, 1fr) 76px;
+  gap: 8px;
+  padding-block: 8px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-battle-zone) {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  overflow: hidden;
+  padding: 0 16px;
+}
+.battleLayout:global(.combat-scene[data-status="ready"]) :global(.combat-battle-zone) {
+  overflow-y: auto;
+  padding-bottom: clamp(0px, calc((100dvh - 520px) * 0.14), 64px);
+}
+.battleLayout:global(.combat-scene) :global(.combat-status-area) {
+  flex: 0 0 auto;
+  min-width: 0;
+  max-height: 84px;
+  overflow: auto;
+  scrollbar-width: thin;
+}
+.battleLayout:global(.combat-scene) :global(.combat-status-area):empty { display: none; }
+.battleLayout:global(.combat-scene) :global(.combat-status-area) > * {
+  position: static;
+  transform: none;
+  margin: 0;
+  max-width: 100%;
+}
+.battleLayout:global(.combat-scene) :global(.combat-question) {
+  flex: 1;
+  height: auto;
+  min-height: 0;
+  max-width: 1440px;
+  margin: 0 auto;
+}
+.battleLayout:global(.combat-scene) :global(.combat-question-content) {
+  grid-template-columns: minmax(0, 57fr) minmax(0, 43fr);
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 10px clamp(12px, 1.5vw, 20px);
+}
+.battleLayout:global(.combat-scene) :global(.combat-question-meta) {
+  grid-column: 1 / -1;
+  flex-wrap: wrap;
+}
+.battleLayout:global(.combat-scene) :global(.combat-question-scroll) {
+  min-width: 0;
+  min-height: 0;
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  padding: 2px 8px;
+  border-radius: 12px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-question-scroll):focus-visible {
+  outline: 2px solid var(--color-accent, #eee);
+  outline-offset: -2px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-question-core) {
+  min-height: 0;
+  align-items: flex-start;
+  justify-content: flex-start;
+  padding: 0 0 12px;
+  text-align: left;
+}
+.battleLayout:global(.combat-scene) :global(.combat-math-question) {
+  min-width: 0;
+  max-width: 100%;
+  max-height: none;
+  overflow: visible;
+  font-size: clamp(22px, 2vw, 32px);
+  line-height: 1.6;
+}
+.battleLayout:global(.combat-scene) :global(.math-inline),
+.battleLayout:global(.combat-scene) :global(.math-display) {
+  display: inline-block;
+  max-width: 100%;
+  overflow-x: auto;
+  vertical-align: middle;
+  padding-block: 0.25em;
+}
+.battleLayout:global(.combat-scene) :global(.math-display) { display: block; }
+.battleLayout:global(.combat-scene) :global(.katex-display) { overflow: visible; }
+.battleLayout:global(.combat-scene) :global(.combat-answer-form) {
+  min-width: 0;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
+  gap: 0;
+}
+.battleLayout:global(.combat-scene) :global(.combat-answer-area) {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+}
+.battleLayout:global(.combat-scene) :global(.combat-answer-grid) {
+  height: 100%;
+  min-height: 0;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(52px, max-content);
+  align-content: start;
+  overflow: auto;
+  padding: 2px;
+  gap: 8px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-answer) {
+  min-height: 52px;
+  padding: 10px 14px;
+  gap: 12px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-answer-text) {
+  min-width: 0;
+  font-size: clamp(18px, 1.6vw, 23px);
+}
+.battleLayout:global(.combat-scene) :global(.combat-bottom-bar) {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: minmax(0, 320px) minmax(120px, 220px);
+  justify-content: center;
+  align-items: center;
+  gap: 16px;
+  padding: 5px 12px;
+  border: 1px solid #273333;
+  background: radial-gradient(ellipse at 50% 100%, #1d2b2a, transparent 76%), #151819;
+  border-radius: 14px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-action-hud) {
+  display: block;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.battleLayout:global(.combat-scene) :global(.combat-defense-hud) { display: none; }
+.battleLayout:global(.combat-scene) :global(.combat-slots) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: 100%;
+}
+.battleLayout:global(.combat-scene) :global(.combat-slot-shell) { min-width: 0; }
+.battleLayout:global(.combat-scene) :global(.combat-item-slot) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 24px 24px;
+  align-content: center;
+  justify-items: center;
+  gap: 2px;
+  width: 100%;
+  height: 64px;
+  padding: 4px 6px;
+  text-align: center;
+  overflow: hidden;
+}
+.battleLayout:global(.combat-scene) :global(.combat-item-slot) > span:first-of-type > svg {
+  display: block;
+  width: 24px;
+  height: 24px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-item-slot) strong {
+  align-self: center;
+  max-width: 100%;
+  font-size: 11px;
+  line-height: 12px;
+  overflow-wrap: normal;
+}
+.battleLayout:global(.combat-scene) :global(.combat-item-slot) kbd {
+  top: 4px;
+  left: 4px;
+  font-size: 10px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-lock-target) { min-width: 0; }
+.battleLayout:global(.combat-scene) :global(.combat-lock-button) {
+  width: 100%;
+  height: 64px;
+  min-height: 64px;
+  flex: 0 0 auto;
+}
+.blackout {
+  position: fixed; inset: 0; background: #000; opacity: 1; z-index: 2147483647;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 18px; color: #fff; font-size: clamp(32px, 6vw, 64px); font-weight: 800;
+  letter-spacing: .08em; pointer-events: auto;
+}
+.shieldStatus { display: flex; align-items: center; gap: 7px; padding: 4px 8px; color: #a9dfc6; font-size: 11px; }
+.shieldStatus span { font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .battleLayout:global(.combat-scene) :global(.combat-battle-zone) { padding-inline: 2px; }
+  .battleLayout:global(.combat-scene) :global(.combat-question-content) {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: auto minmax(50px, 1fr) auto;
+    gap: 8px;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-answer-area) {
+    height: clamp(112px, 26dvh, 200px);
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-answer-grid) {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-math-question) { font-size: 22px; }
+  .battleLayout:global(.combat-scene) :global(.combat-bottom-bar) {
+    grid-template-columns: minmax(0, 1fr) minmax(110px, 35%);
+    gap: 8px;
+    padding: 5px 6px;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-lock-button) {
+    gap: 4px;
+    padding-inline: 8px;
+    font-size: 12px;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-item-slot) strong { font-size: 10px; }
+}
+@media (max-height: 700px) and (max-width: 767px) {
+  .battleLayout.battleLayout:global(.combat-scene) {
+    grid-template-rows: 36px 100px minmax(0, 1fr) 76px;
+    gap: 4px;
+    padding-block: 4px;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-question-content) {
+    grid-template-rows: auto minmax(36px, 1fr) auto;
+    gap: 6px;
+  }
+}
+
+.battleLayout:global(.combat-scene) :global(.combat-image-question .combat-answer-grid) {
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(44px, max-content);
+  gap: 4px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-image-question .combat-answer) {
+  justify-content: center;
+  min-height: 44px;
+  padding: 4px;
+}
+.battleLayout:global(.combat-scene) :global(.combat-image-question .combat-answer-key) {
+  font-size: 16px;
+}
+@media (max-width: 767px) {
+  .battleLayout:global(.combat-scene) :global(.combat-image-question .combat-question-content) {
+    grid-template-rows: auto minmax(36px, max-content) auto;
+    align-content: start;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-image-question .combat-answer-area) {
+    height: auto;
+  }
+}
+
+.bannerSlot {
+  flex: 0 0 54px;
+  width: 100%;
+  max-width: 1440px;
+  align-self: center;
+  pointer-events: none;
+}
+.bannerSlot:empty { position: absolute; }
+.battleBanner {
+  --banner-color: #b4d9ff;
+  --banner-background: rgb(21 53 82 / 83%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  min-height: 54px;
+  padding: 6px 12px;
+  border: 1px solid var(--banner-color);
+  border-radius: 10px;
+  background: var(--banner-background);
+  color: var(--banner-color);
+  font-family: var(--font-sans);
+  letter-spacing: normal;
+  text-align: left;
+  animation: battleBanner 1800ms both;
+}
+.battleBanner[data-tone="victory"] {
+  --banner-color: #b2f0bd;
+  --banner-background: rgb(21 63 43 / 83%);
+}
+.battleBanner[data-tone="warning"] {
+  --banner-color: #ffc1b1;
+  --banner-background: rgb(96 39 30 / 83%);
+}
+.battleBanner[data-tone="reflect"] {
+  --banner-color: #bce9ff;
+  --banner-background: rgb(21 62 73 / 83%);
+}
+.battleBanner svg { flex: 0 0 auto; }
+.battleBanner strong {
+  display: block;
+  font-size: clamp(15px, 2.2vw, 22px);
+  line-height: 1.1;
+}
+.battleBanner span {
+  display: block;
+  color: #f2f4f8;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.2;
+  margin-top: 3px;
+}
+.blackout .bannerSlot {
+  position: absolute;
+  top: clamp(64px, 15dvh, 144px);
+  width: calc(100% - 32px);
+}
+@keyframes battleBanner {
+  0% { opacity: 0; transform: translateY(-5px); }
+  9%, 89% { opacity: 1; transform: translateY(0); }
+  100% { opacity: 0; transform: translateY(-3px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .battleBanner { animation: none; }
+}
+
+@media (max-width: 600px) {
+  .battleLayout:global(.combat-scene) :global(.combat-player) {
+    height: 90px;
+    padding-top: 8px;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-player-info) {
+    gap: 1px;
+    line-height: 1.2;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-player-info > .combat-micro) {
+    line-height: 1.2;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-player-stats) {
+    padding: 0;
+    line-height: 1.2;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-score-wrap) {
+    bottom: 5px;
+  }
+  .battleLayout:global(.combat-scene) :global(.combat-score) {
+    font-size: clamp(20px, 5.6vw, 26px);
+    white-space: nowrap;
+  }
+}

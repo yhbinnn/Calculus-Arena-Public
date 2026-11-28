@@ -1,0 +1,28 @@
+.page {
+  width: min(100% - 40px, 820px);
+  margin: 0 auto;
+  padding: 40px 0 64px;
+}
+.navigation { display: flex; flex-wrap: wrap; gap: 8px 24px; color: var(--color-muted); font-size: 13px; }
+.navigation a { padding-block: 10px; }
+.navigation a:hover, .content a:hover, .contact a:hover { color: var(--color-foreground); }
+.navigation a:focus-visible, .content a:focus-visible, .contact a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.heading { padding: 32px 0; border-bottom: 1px solid var(--color-line); }
+.heading h1 { margin: 12px 0 16px; font-size: clamp(32px, 6vw, 48px); font-weight: 700; line-height: 1.15; letter-spacing: -.04em; }
+.heading > p:not(:first-child) { color: var(--color-muted); line-height: 1.7; }
+.heading .date { margin-top: 16px; font-size: 12px; }
+.content { padding-top: 8px; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
+.content section { margin-top: 30px; }
+.content h2 { margin-bottom: 10px; font-size: 20px; font-weight: 650; line-height: 1.4; color: var(--color-foreground); }
+.content p, .content ul { margin-top: 12px; color: var(--color-muted); }
+.content ul { list-style: disc; padding-left: 22px; }
+.content li + li { margin-top: 8px; }
+.content strong { color: var(--color-foreground); font-weight: 600; }
+.content a, .contact a { text-decoration: underline; text-underline-offset: 4px; overflow-wrap: anywhere; }
+.contact { display: grid; gap: 10px; margin-top: 40px; padding: 24px; border: 1px solid var(--color-line); border-radius: 12px; background: var(--color-surface); font-size: 14px; }
+@media (max-width: 480px) {
+  .page { width: calc(100% - 32px); padding-top: 20px; }
+  .navigation { gap: 4px 18px; }
+  .heading { padding-block: 24px; }
+  .contact { padding: 18px; }
+}

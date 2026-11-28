@@ -1,0 +1,4 @@
+.compactLobby :global(.lobby-columns) { align-items: start; }
+.compactLobby :global(.lobby-setup) { align-self: start; height: auto; min-height: 0; }
+.compactLobby :global(.lobby-launch) { margin-top: 0; }
+.compactLobby :global(.lobby-settings) { margin-block: 24px; }

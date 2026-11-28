@@ -1,0 +1,50 @@
+.badge {
+  --rank-metal: #a9adb9;
+  display: inline-flex;
+  width: fit-content;
+  max-width: 100%;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.15rem 0.6rem 0.15rem 0.2rem;
+  border: 1px solid color-mix(in srgb, var(--rank-metal) 36%, transparent);
+  border-radius: 0.45rem;
+  background: linear-gradient(112deg, color-mix(in srgb, var(--rank-metal) 15%, #111218), #111218 86%);
+  color: var(--rank-metal);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 6%);
+  font-size: 0.69rem;
+  font-weight: 700;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+
+.emblem {
+  display: grid;
+  flex: none;
+  width: 1.35rem;
+  height: 1.35rem;
+  place-items: center;
+  border-radius: 0.3rem;
+  background: linear-gradient(145deg, color-mix(in srgb, var(--rank-metal) 25%, #111218), #111218);
+}
+
+.badge[data-tier="bronze"] { --rank-metal: #dfa37d; }
+.badge[data-tier="silver"] { --rank-metal: #cbd6e7; }
+.badge[data-tier="gold"] { --rank-metal: #f3cb73; }
+.badge[data-tier="platinum"] { --rank-metal: #8ee1ce; }
+.badge[data-tier="diamond"] { --rank-metal: #8dc8ff; }
+.badge[data-tier="master"] { --rank-metal: #d5a8ff; }
+
+.badge[data-large] {
+  gap: 0.65rem;
+  padding: 0.25rem 0.85rem 0.25rem 0.25rem;
+  font-size: 0.95rem;
+}
+
+.badge[data-large] .emblem {
+  width: 2rem;
+  height: 2rem;
+}
+
+.badge[data-large][data-tier="master"] {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 9%), 0 0 1.25rem rgb(213 168 255 / 16%);
+}
